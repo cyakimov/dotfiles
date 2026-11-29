@@ -21,7 +21,16 @@ with pkgs;
   fd
   gh
   git-lfs
-  go_1_26
+  # The pinned nixpkgs only has a Go 1.27 release candidate.
+  (go_1_27.overrideAttrs (
+    finalAttrs: _: {
+      version = "1.27.4";
+      src = fetchurl {
+        url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+        hash = "sha256-c8+4VxrsDAEXdofbhxY9Rqog6XeWcncokaoXZU2aYJk=";
+      };
+    }
+  ))
   go-tools
   golangci-lint
   gopls
