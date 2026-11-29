@@ -141,6 +141,21 @@ in
           [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
           [[ -f ~/.zsh_aliases ]] && source ~/.zsh_aliases
 
+          if command -v treepi >/dev/null 2>&1; then
+            eval "$(command treepi shell-init zsh)"
+
+            treepi() {
+              if [[ ''${1-} == cd ]]; then
+                tp "$@"
+              else
+                command treepi "$@"
+              fi
+            }
+
+            source <(command treepi completion zsh)
+            compdef _treepi tp
+          fi
+
           bindkey $'\e[1;3D' backward-word
           bindkey $'\e[1;3C' forward-word
           bindkey $'\e\e[D' backward-word
