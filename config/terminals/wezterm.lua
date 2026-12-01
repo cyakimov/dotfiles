@@ -3,32 +3,34 @@ local act = wezterm.action
 
 local config = wezterm.config_builder()
 
--- Orchard Breeze with text colors adjusted for a translucent light background.
-local paper = "#f4f9ef"
-local ink = "#3a4a35"
-local sage = "#d9e5cf"
-local highlight = "#d4ecc4"
-local idle_tab = { bg_color = sage, fg_color = ink }
+-- Terracotta Noon from Rex.
+local paper = "#f9efe6"
+local ink = "#4a382c"
+local chrome = "#ead9c8"
+local highlight = "#f0d4b8"
+local cursor = "#c05a35"
+local idle_tab = { bg_color = chrome, fg_color = ink }
 local hovered_tab = { bg_color = highlight, fg_color = ink }
 config.colors = {
 	background = paper,
 	foreground = ink,
 	selection_bg = highlight,
 	selection_fg = ink,
-	cursor_bg = "#477b3c",
-	cursor_border = "#477b3c",
+	cursor_bg = cursor,
+	cursor_border = cursor,
 	cursor_fg = paper,
-	split = sage,
+	split = chrome,
 	tab_bar = {
+		background = chrome,
 		active_tab = { bg_color = paper, fg_color = ink },
 		inactive_tab = idle_tab,
 		inactive_tab_hover = hovered_tab,
-		inactive_tab_edge = sage,
+		inactive_tab_edge = chrome,
 		new_tab = idle_tab,
 		new_tab_hover = hovered_tab,
 	},
-	ansi = { "#3a4a35", "#763028", "#2a4e22", "#574310", "#294869", "#5d3865", "#1f4d45", "#444741" },
-	brights = { "#4b5645", "#863c33", "#325c29", "#655017", "#345578", "#6b4473", "#275b52", "#525351" },
+	ansi = { "#4a382c", "#bd4a2d", "#5f8a3a", "#a97a16", "#47709f", "#9d5680", "#3e8570", "#ead9c8" },
+	brights = { "#857262", "#d55c3c", "#72a248", "#c18f22", "#5985b5", "#b36b95", "#4d9d86", "#fefaf5" },
 }
 config.default_cursor_style = "BlinkingBlock"
 config.cursor_blink_rate = 500
@@ -43,20 +45,20 @@ config.macos_window_background_blur = 50
 config.hide_tab_bar_if_only_one_tab = true
 config.window_decorations = "RESIZE"
 config.window_frame = {
-	active_titlebar_bg = sage,
-	inactive_titlebar_bg = sage,
+	active_titlebar_bg = chrome,
+	inactive_titlebar_bg = chrome,
 	active_titlebar_fg = ink,
 	inactive_titlebar_fg = ink,
-	active_titlebar_border_bottom = sage,
-	inactive_titlebar_border_bottom = sage,
+	active_titlebar_border_bottom = chrome,
+	inactive_titlebar_border_bottom = chrome,
 	border_left_width = "1px",
 	border_right_width = "1px",
 	border_top_height = "1px",
 	border_bottom_height = "1px",
-	border_left_color = sage,
-	border_right_color = sage,
-	border_top_color = sage,
-	border_bottom_color = sage,
+	border_left_color = chrome,
+	border_right_color = chrome,
+	border_top_color = chrome,
+	border_bottom_color = chrome,
 }
 config.enable_scroll_bar = true
 
